@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 import api from '@/services/axios';
+import BaseButton from '@/components/BaseButton.vue'
 
 const router = useRouter()
 
@@ -25,7 +26,7 @@ const login = async () => {
     username.value = "";
     password.value = "";
 
-    router.push("/homepaneladmin");
+    router.push("/adminlayout");
   } catch (error) {
     alert("error al iniciar sesión")
     console.log("error: ", error);
@@ -90,20 +91,18 @@ const mostrarContrasena = ref(false)
           </div>
         </div>
 
-        <button class="login__boton" type="submit">Iniciar sesión</button>
+        <BaseButton type="submit">Iniciar sesión</BaseButton>
       </form>
     </article>
   </section>
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
 
 .login {
   --fondo: #fff6fb;
   --mancha: #ffe3ec;
   --vino: #7b2848;
-  --vino-oscuro: #5c1238;
   --campo-fondo: #f9f0f3;
   --texto-suave: #8a6b79;
   --texto-label: #4a3a41;
@@ -115,7 +114,7 @@ const mostrarContrasena = ref(false)
   place-items: center;
   padding: 1rem;
   background: var(--fondo);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--font-secundaria);
 }
 
 /* manchas difuminadas del fondo */
@@ -158,11 +157,11 @@ const mostrarContrasena = ref(false)
 .login__titulo {
   margin: 0;
   text-align: center;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-primaria);
   font-weight: 500;
   font-size: 1.75rem;
   line-height: 1.25;
-  color: var(--vino-oscuro);
+  color: var(--color-primario);
 }
 
 .login__form {
@@ -246,28 +245,6 @@ const mostrarContrasena = ref(false)
 
 .campo__accion:focus-visible {
   outline: 2px solid var(--vino);
-}
-
-.login__boton {
-  height: 52px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--vino);
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.login__boton:hover {
-  background: var(--vino-oscuro);
-}
-
-.login__boton:focus-visible {
-  outline: 3px solid rgba(123, 40, 72, 0.35);
-  outline-offset: 2px;
 }
 
 </style>

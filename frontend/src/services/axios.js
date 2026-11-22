@@ -2,8 +2,8 @@ import axios from 'axios'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
-const ACCESS_KEY = 'access_token'
-const REFRESH_KEY = 'refresh_token'
+const ACCESS_KEY = 'access'
+const REFRESH_KEY = 'refresh'
 
 export const guardarTokens = ({ access, refresh }) => {
   if (access) localStorage.setItem(ACCESS_KEY, access)

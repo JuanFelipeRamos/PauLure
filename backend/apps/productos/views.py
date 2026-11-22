@@ -1,4 +1,6 @@
 #pylint: disable=no-member
+from django.db.models import Sum
+from django.db.models.functions import Coalesce
 from rest_framework import viewsets
 from django.db import transaction
 from rest_framework.permissions import IsAuthenticated
@@ -14,6 +16,15 @@ class ProductosViewSet(viewsets.ModelViewSet):
     filterset_fields = ['categoria']
     search_fields = ['nombre', 'referencia']
     ordering_fields = ['fecha_creacion', 'categoria']
+
+    def get_queryset(self):
+        productos = (
+            Productos.objects
+            .select_related('categoria')
+            .annotate(stock_total=Coalesce(Sum('variantes__cantidad'), 0))
+        )
+
+        return productos
 
     # para eliminar las imágenes de cloudinary al borrar un producto
     @transaction.atomic
