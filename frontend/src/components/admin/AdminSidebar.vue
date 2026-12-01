@@ -5,7 +5,7 @@
 <template>
     <aside class="sidebar">
         <div class="sidebar__logo">
-            <img src="/logo-paulure-color.png" alt="Logo de PauLure" />
+            <img src="/logo-paulure.jpg" alt="Logo de PauLure" />
             <span>PauLure</span>
         </div>
 

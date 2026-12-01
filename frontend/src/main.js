@@ -20,11 +20,26 @@ import {
     faPen,
     faTrashCan,
     faXmark,
+    faMessage,
+    faArrowRight,
+    faTruckArrowRight,
+    faClockRotateLeft,
+    faChevronRight,
+    faClock,
+    faCube,
+    faHeart,
+    faHeadset,
+    faTruck,
 } from '@fortawesome/free-solid-svg-icons'
 
 import {
-    faCircleCheck
+    faCircleCheck,
 } from '@fortawesome/free-regular-svg-icons'
+
+import {
+    faInstagram,
+    faFacebook,
+} from '@fortawesome/free-brands-svg-icons'
 
 library.add(
     faEnvelope,
@@ -43,6 +58,18 @@ library.add(
     faPen,
     faTrashCan,
     faXmark,
+    faMessage,
+    faArrowRight,
+    faTruckArrowRight,
+    faClockRotateLeft,
+    faChevronRight,
+    faClock,
+    faCube,
+    faHeart,
+    faHeadset,
+    faTruck,
+    faInstagram,
+    faFacebook,
 )
 
 const app = createApp(App)

@@ -1,9 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import LoginAdmin from '@/views/LoginAdmin.vue'
 import NavbarComponent from '../components/NavbarComponent.vue'
 import FooterComponent from '@/components/FooterComponent.vue'
 import PublicLayout from '@/layouts/PublicLayout.vue'
+import TargetaCategoria from '@/components/TargetaCategoria.vue'
+import TarjetaProducto from '@/components/TarjetaProducto.vue'
 
+import LoginAdmin from '@/views/admin/LoginAdmin.vue'
 import AdminLayout from '@/layouts/AdminLayout.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import AdminSidebar from '@/components/admin/AdminSidebar.vue'
@@ -32,7 +34,35 @@ const routes = [
   {
     path: '/',
     name: 'publiclayout',
-    component: PublicLayout
+    component: PublicLayout,
+    meta: { requiereSesion: true },
+    children: [
+      {
+        path: '',
+        name: 'homeview',
+        component: () => import('@/views/HomeView.vue') 
+      },
+      {
+        path: 'catalogo',
+        name: 'catalogo',
+        component: () => import('@/views/CatalogoView.vue') 
+      },
+      {
+        path: 'contacto',
+        name: 'contacto',
+        component: () => import('@/views/ContactoView.vue') 
+      },
+    ],
+  },
+  {
+    path: '/targetacategoria',
+    name: 'targetacategoria',
+    component: TargetaCategoria
+  },
+  {
+    path: '/targetaproducto',
+    name: 'targetaproducto',
+    component: TarjetaProducto
   },
   
   //--------------------------------------------

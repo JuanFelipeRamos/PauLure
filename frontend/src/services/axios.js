@@ -61,7 +61,7 @@ api.interceptors.response.use(
       } catch (e) {
         // el refresh también venció: la sesión terminó de verdad
         cerrarSesion()
-        window.location.href = '/login'
+        window.location.href = '/login-admin'
         return Promise.reject(e)
       }
     }

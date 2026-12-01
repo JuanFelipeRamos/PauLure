@@ -16,7 +16,7 @@ const productosAgot = ref(0);
 const cantidadCateg = ref(0);
 
 onMounted(async () => {
-    // obtener el usuario administrador actual
+    // obtener el usuario administrador actual y lista de productos y categorías (para métricas)
     try {
         const [usuarioData, productosData, categoriasData] = await Promise.all([
             api.get("/admins/me/"),
@@ -27,7 +27,6 @@ onMounted(async () => {
         usuario.value = usuarioData.data;
         productos.value = productosData.results ?? productosData;
         cantidadCateg.value = categoriasData.results.length ?? categoriasData.length;
-        console.log(cantidadCateg.value)
 
         for(let i = 0; i < productos.value.length; i++) {
             if (productos.value[i].stock_total > 0) {

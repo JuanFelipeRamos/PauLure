@@ -7,7 +7,7 @@ const props = defineProps({
   variant: {
     type: String,
     default: 'primary',
-    validator: (v) => ['primary', 'secondary'].includes(v),
+    validator: (v) => ['primary', 'secondary', 'tertiary'].includes(v),
   },
   size: {
     type: String,
@@ -55,6 +55,7 @@ const estilo = computed(() => {
   font-weight: 500;
   cursor: pointer;
   transition: 0.5s;
+  gap: 10px;
 }
 
 .btn--block {
@@ -90,6 +91,12 @@ const estilo = computed(() => {
 .btn--secondary {
   background: var(--color-campo-fondo, #e6e4e4);
   color: black;
+}
+
+.btn--tertiary {
+  background: white;
+  color: var(--color-primario);
+  border: solid 1px rgb(236, 236, 236);
 }
 
 .btn:hover:not(:disabled) {

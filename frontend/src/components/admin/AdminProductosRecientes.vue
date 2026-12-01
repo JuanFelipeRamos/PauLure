@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import AdminFiltrosModal from '@/components/admin/AdminFiltrosModal.vue'
 import BaseButton from '@/components/BaseButton.vue'
+import api from '@/services/axios'
 import { obtenerProductos } from '@/services/productos'
 import { obtenerCategorias } from '@/services/categorias'
 
@@ -32,6 +33,21 @@ onMounted(async () => {
   }
 })
 
+const productoABuscar = ref("");
+
+// para filtrar por nombre o referencia desde la barra de búsqueda
+const filtarPorNombreORef = async () => {
+  try {
+    if (productoABuscar.value.toUpperCase().includes("PAU")) {
+      const response = await api.get()
+    } else {
+      
+    }
+  } catch (error) {
+    
+  }
+}
+
 </script>
 
 <template>
@@ -48,7 +64,7 @@ onMounted(async () => {
       <h2 id="productos-titulo" class="productos__titulo">Productos</h2>
 
       <div class="productos__herramientas">
-        <form class="buscador" role="search" @submit.prevent>
+        <form class="buscador" role="search" @submit.prevent="filtarPorNombreORef">
           <label class="sr-only" for="buscar-producto">Buscar por nombre</label>
           <font-awesome-icon
             class="buscador__icono"
@@ -60,6 +76,7 @@ onMounted(async () => {
             class="buscador__input"
             type="search"
             placeholder="Buscar por nombre o referencia"
+            v-model="productoABuscar"
           />
         </form>
 
