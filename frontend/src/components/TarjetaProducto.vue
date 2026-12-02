@@ -1,7 +1,9 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { crearWhatsappUrl } from '@/config/contacto'
 import BaseButton from './BaseButton.vue';
+
+const botonEnHover = ref(false)
 
 const props = defineProps({
   // Mismo formato que devuelve tu API:
@@ -71,7 +73,7 @@ const consultarPorWhatsApp = () => {
     <p class="tarjeta__descripcion">{{ producto.descripcion }}</p>
     <p class="tarjeta__precio">{{ precioFormateado }}</p>
   
-    <BaseButton class="btn" variant="primary" height="38px" @click="consultarPorWhatsApp">
+    <BaseButton class="btn" :variant="botonEnHover ? 'tertiary' : 'primary'" height="38px" @mouseenter="botonEnHover = true" @mouseleave="botonEnHover = false" @click="consultarPorWhatsApp">
       <font-awesome-icon icon="fa-solid fa-message" aria-hidden="true" />
       Consultar por WhatsApp
     </BaseButton>

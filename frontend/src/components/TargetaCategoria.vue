@@ -12,10 +12,9 @@ defineProps({
       <h3 class="tarjeta__titulo">{{ categoria.nombre }}</h3>
       <p class="tarjeta__descripcion">{{ categoria.descripcion }}</p>
 
-      <!-- Lleva al catálogo con esa categoría ya filtrada -->
       <router-link
         class="tarjeta__enlace"
-        :to="{ path: '/catalogo', query: { categoria: categoria.id } }"
+        :to="{ path: '/catalogo', query: { categoria: categoria.nombre } }"
       >
         <span>
           Ver productos

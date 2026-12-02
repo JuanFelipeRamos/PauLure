@@ -119,6 +119,16 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  scrollBehavior(to, from, savedPosition) {
+    // botón atrás/adelante del navegador: vuelve a donde estaba el usuario
+    if (savedPosition) return savedPosition
+
+    // enlaces con ancla (/#contacto): baja hasta esa sección
+    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+
+    // cualquier otra navegación: arriba de la página
+    return { top: 0 }
+  }
 })
 
 router.beforeEach((to) => {

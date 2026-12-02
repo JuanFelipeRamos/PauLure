@@ -1,9 +1,12 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import BaseButton from '@/components/BaseButton.vue'
 import TarjetaProducto from '@/components/TarjetaProducto.vue'
 import { obtenerCategorias } from '@/services/categorias'
 import { obtenerProductos, obtenerProductosPorCategoria } from '@/services/productos'
+
+const route = useRoute()
 
 const listaCategorias = ref([])
 const categoriaActiva = ref(null) // null = "todas las categorías"
@@ -29,6 +32,14 @@ onMounted(async () => {
   try {
     const response = await obtenerCategorias()
     listaCategorias.value = response.results ?? response
+
+    const nombre = route.query.categoria
+    const categoria = typeof nombre === 'string' ? listaCategorias.value.find(
+      (c) => c.nombre.toLowerCase() === nombre.toLowerCase()
+    )
+    : null
+
+    await seleccionarCategoria(categoria?.id ?? null)
   } catch (error) {
     console.error('Error al obtener las categorías:', error)
   }
@@ -96,6 +107,8 @@ const seleccionarCategoria = async (id) => {
     </section>
 
     <section class="productos" aria-label="Productos del catálogo">
+      <p v-if="productos.length == 0">Por el momento no hay productos disponibles en esta categoría. Puedes explorar otras categorías o volver más adelante.
+      </p>
       <ul class="productos__lista">
         <li v-for="producto in productos" :key="producto.id">
           <TarjetaProducto :producto="producto" />
@@ -188,7 +201,7 @@ const seleccionarCategoria = async (id) => {
 
 .productos__lista {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: start;
   gap: 36px 22px;
   margin: 0;

@@ -1,5 +1,5 @@
 #pylint: disable=no-member
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from django.db.models import ProtectedError
 from rest_framework import status
@@ -11,6 +11,8 @@ class CategoriasViewSet(viewsets.ModelViewSet):
     queryset = Categorias.objects.all()
     serializer_class = CategoriasSerializers
     permission_classes = [IsAuthenticatedOrReadOnly]
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['nombre']
 
     def destroy(self, request, *args, **kwargs):
         try:

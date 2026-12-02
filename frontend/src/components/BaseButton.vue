@@ -100,7 +100,6 @@ const estilo = computed(() => {
 }
 
 .btn:hover:not(:disabled) {
-  filter: brightness(0.9);
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.233);
 }
 

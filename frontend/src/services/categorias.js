@@ -18,6 +18,6 @@ export const obtenerCategoriaPorId = async (id) => {
 
         return data
     } catch (error) {
-        console.log("error al obtener las categorías: ", error)
+        console.log("error al obtener la categorías: ", error)
     }
 }
