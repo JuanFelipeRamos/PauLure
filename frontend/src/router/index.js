@@ -35,7 +35,6 @@ const routes = [
     path: '/',
     name: 'publiclayout',
     component: PublicLayout,
-    meta: { requiereSesion: true },
     children: [
       {
         path: '',
