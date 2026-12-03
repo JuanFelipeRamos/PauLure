@@ -202,8 +202,8 @@ const consultarPorWhatsApp = () => {
 .tarjeta__descripcion {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   margin: 0;
   overflow: hidden;
   font-size: 0.875rem;

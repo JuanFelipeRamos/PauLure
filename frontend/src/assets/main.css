@@ -36,7 +36,7 @@
 .hero__titulo {
   margin: 0 0 24px;
   font-family: var(--font-primaria);
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-size: clamp(2rem, 4.5vw, 2.68rem);
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-primario);

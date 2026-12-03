@@ -9,6 +9,12 @@ const redes = [
     externo: true,
   },
   {
+    nombre: 'TikTok',
+    icono: 'fa-brands fa-tiktok',
+    href: 'https://www.tiktok.com/@pauluremakeup',
+    externo: true,
+  },
+  {
     nombre: 'Facebook',
     icono: 'fa-brands fa-facebook',
     href: 'https://www.facebook.com/pauluremakeup',

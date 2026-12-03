@@ -154,7 +154,7 @@ const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,
 }
 
 .buscador__input {
-  width: 278px;
+  width: 295px;
   height: 38px;
   padding: 0 14px 0 40px;
   border: 1px solid rgba(0, 0, 0, 0.103);
