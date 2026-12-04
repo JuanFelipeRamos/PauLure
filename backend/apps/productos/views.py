@@ -5,14 +5,20 @@ from rest_framework import viewsets
 from django.db import transaction
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.exceptions import ValidationError
+from django_filters.rest_framework import DjangoFilterBackend
 from .serializers import ProductosSerializers, VarianteProductoSerializer
 from .models import Productos, VarianteProducto
 from .utils import borrar_imagen_cloudinary
+from .filters import SpanishProductSearchFilter
 
 class ProductosViewSet(viewsets.ModelViewSet):
     queryset = Productos.objects.all()
     serializer_class = ProductosSerializers
     permission_classes = [IsAuthenticatedOrReadOnly]
+    filter_backends = [
+        DjangoFilterBackend,
+        SpanishProductSearchFilter,
+    ]
     filterset_fields = ['categoria']
     search_fields = ['nombre', 'referencia']
     ordering_fields = ['fecha_creacion', 'categoria']

@@ -2,6 +2,7 @@
 defineProps({
   categoria: { type: Object, required: true },
 })
+
 </script>
 
 <template>

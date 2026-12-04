@@ -30,6 +30,20 @@ const filtroTodasLasCateg = async () => {
   }
 }
 
+const seleccionarCategoria = async (id) => {
+  categoriaActiva.value = id
+
+  if (id == null) {
+    productos.value = await filtroTodasLasCateg();
+  } else {
+    const response = await obtenerProductos({
+      categoria: id
+    })
+    productos.value = response.results ?? response
+    console.log(productos.value)
+  }
+}
+
 onMounted(async () => {
   try {
     const response = await obtenerCategorias()
@@ -53,20 +67,6 @@ onMounted(async () => {
     productos.value = await filtroTodasLasCateg();
   }
 })
-
-const seleccionarCategoria = async (id) => {
-  categoriaActiva.value = id
-
-  if (id == null) {
-    productos.value = await filtroTodasLasCateg();
-  } else {
-    const response = await obtenerProductos({
-      categoria: id
-    })
-    productos.value = response.results ?? response
-    console.log(productos.value)
-  }
-}
 
 </script>
 

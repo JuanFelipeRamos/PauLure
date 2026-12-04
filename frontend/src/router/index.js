@@ -4,6 +4,7 @@ import FooterComponent from '@/components/FooterComponent.vue'
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import TargetaCategoria from '@/components/TargetaCategoria.vue'
 import TarjetaProducto from '@/components/TarjetaProducto.vue'
+import ResultadosBusquedaView from '@/views/ResultadosBusquedaView.vue'
 
 import LoginAdmin from '@/views/admin/LoginAdmin.vue'
 import AdminLayout from '@/layouts/AdminLayout.vue'
@@ -51,6 +52,11 @@ const routes = [
         name: 'contacto',
         component: () => import('@/views/ContactoView.vue') 
       },
+      {
+        path: 'resultadosbusqueda',
+        name: 'resultadosbusqueda',
+        component: () => import('@/views/ResultadosBusquedaView.vue')
+      }
     ],
   },
   {

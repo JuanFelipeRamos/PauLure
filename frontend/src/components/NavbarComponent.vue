@@ -1,11 +1,26 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router'
 import { whatsappUrl } from '@/config/contacto';
 import BaseButton from './BaseButton.vue';
 
-const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+const route = useRoute()
+const router = useRouter()
 
-const productoABuscar = ref('');
+const busqueda = ref(route.query.search ?? '')
+
+// si la URL cambia (botón atrás, otro enlace), el input se actualiza
+watch(() => route.query.search, (valor) => {
+  busqueda.value = valor ?? ''
+})
+
+const buscar = () => {
+  const texto = busqueda.value.trim()
+  
+  router.push({ path: '/resultadosbusqueda', query: texto ? { search: texto } : {} })
+}
+
+const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
 </script>
 
@@ -31,8 +46,8 @@ const productoABuscar = ref('');
         </nav>
       
         <div class="navbar__acciones">
-            <form class="buscador" role="search" @submit.prevent="">
-                <label class="sr-only" for="buscar-producto">Buscar por nombre</label>
+            <form class="buscador" role="search" @submit.prevent="buscar">
+                <label class="sr-only" for="buscar-producto">Buscar por nombre o referencia</label>
                 <font-awesome-icon
                     class="buscador__icono"
                     icon="fa-solid fa-magnifying-glass"
@@ -43,7 +58,7 @@ const productoABuscar = ref('');
                     class="buscador__input"
                     type="search"
                     placeholder="Buscar por nombre o referencia"
-                    v-model="productoABuscar"
+                    v-model="busqueda"
                 />
             </form>
 
@@ -88,8 +103,8 @@ const productoABuscar = ref('');
 }
 
 .navbar__logo-imagen {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -157,7 +172,7 @@ const productoABuscar = ref('');
 }
 
 .buscador__input {
-  width: 295px;
+  width: 300px;
   height: 38px;
   padding: 0 14px 0 40px;
   border: 1px solid rgba(0, 0, 0, 0.103);
