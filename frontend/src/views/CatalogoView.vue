@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import BaseButton from '@/components/BaseButton.vue'
 import TarjetaProducto from '@/components/TarjetaProducto.vue'
 import { obtenerCategorias } from '@/services/categorias'
-import { obtenerProductos, obtenerProductosPorCategoria } from '@/services/productos'
+import { obtenerProductos } from '@/services/productos'
 
 const route = useRoute()
 
@@ -20,7 +20,9 @@ const textoContador = computed(() => {
 // filtrar todos los productos
 const filtroTodasLasCateg = async () => {
   try {
-    const response = await obtenerProductos();
+    const response = await obtenerProductos({
+      ordering: '-fecha_creacion'
+    });
     console.log("productos filtrados por más recientes (todas las categorías): ", response)
     return response.results ?? response;
   } catch (error) {
@@ -33,12 +35,14 @@ onMounted(async () => {
     const response = await obtenerCategorias()
     listaCategorias.value = response.results ?? response
 
+    // aquí se obtiene el nombre de la categoría enviada
     const nombre = route.query.categoria
+
+    // aquí se usa para filtrar por esa categoría
     const categoria = typeof nombre === 'string' ? listaCategorias.value.find(
       (c) => c.nombre.toLowerCase() === nombre.toLowerCase()
     )
     : null
-
     await seleccionarCategoria(categoria?.id ?? null)
   } catch (error) {
     console.error('Error al obtener las categorías:', error)
@@ -56,7 +60,9 @@ const seleccionarCategoria = async (id) => {
   if (id == null) {
     productos.value = await filtroTodasLasCateg();
   } else {
-    const response = await obtenerProductosPorCategoria(id)
+    const response = await obtenerProductos({
+      categoria: id
+    })
     productos.value = response.results ?? response
     console.log(productos.value)
   }

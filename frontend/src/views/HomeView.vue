@@ -75,7 +75,9 @@ const productosNuevos = ref([]);
 
 onMounted(async () => {
   try {
-    const response = await obtenerProductos();
+    const response = await obtenerProductos({
+      ordering: '-fecha_creacion'
+    });
 
     productosNuevos.value = response.results.slice(0, 4) ?? response.slice(0, 4);
   } catch (error) {

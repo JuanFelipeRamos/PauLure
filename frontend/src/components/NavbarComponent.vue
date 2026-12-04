@@ -1,8 +1,11 @@
 <script setup>
+import { ref } from 'vue';
+import { whatsappUrl } from '@/config/contacto';
 import BaseButton from './BaseButton.vue';
-import { whatsappUrl } from '@/config/contacto'
 
-const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+const productoABuscar = ref('');
 
 </script>
 
@@ -28,7 +31,7 @@ const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,
         </nav>
       
         <div class="navbar__acciones">
-            <form class="buscador" role="search" @submit.prevent="filtarPorNombreORef">
+            <form class="buscador" role="search" @submit.prevent="">
                 <label class="sr-only" for="buscar-producto">Buscar por nombre</label>
                 <font-awesome-icon
                     class="buscador__icono"
