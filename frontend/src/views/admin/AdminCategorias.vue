@@ -1,11 +1,11 @@
 <script setup>
+
 </script>
 
-
 <template>
-    <section></section>
+  <RouterView />
 </template>
 
-
 <style scoped>
+
 </style>

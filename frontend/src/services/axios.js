@@ -2,8 +2,8 @@ import axios from 'axios'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
-const ACCESS_KEY = 'access_token'
-const REFRESH_KEY = 'refresh_token'
+const ACCESS_KEY = 'access'
+const REFRESH_KEY = 'refresh'
 
 export const guardarTokens = ({ access, refresh }) => {
   if (access) localStorage.setItem(ACCESS_KEY, access)
@@ -61,7 +61,7 @@ api.interceptors.response.use(
       } catch (e) {
         // el refresh también venció: la sesión terminó de verdad
         cerrarSesion()
-        window.location.href = '/login'
+        window.location.href = '/login-admin'
         return Promise.reject(e)
       }
     }

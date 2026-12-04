@@ -62,6 +62,7 @@ class ImagenProductoSerializer(serializers.ModelSerializer):
 
 class ProductosSerializers(serializers.ModelSerializer):
     variantes = VarianteProductoSerializer(many=True, read_only=True)
+    stock_total = serializers.IntegerField(read_only=True)
 
     imgs = serializers.ListField(
         child=serializers.ImageField(),
@@ -71,6 +72,7 @@ class ProductosSerializers(serializers.ModelSerializer):
     imagenes = ImagenProductoSerializer(many=True, read_only=True)
     orden_imagenes = serializers.JSONField(required=False, write_only=True)
     variantes_productos = VariantesJSONField(write_only=True)
+    categoria_nombre = serializers.CharField(source='categoria.nombre', read_only=True)
 
     class Meta:
         model = Productos
@@ -84,9 +86,11 @@ class ProductosSerializers(serializers.ModelSerializer):
             'orden_imagenes',
             'referencia',
             'categoria',
+            'categoria_nombre',
             'fecha_creacion',
             'variantes_productos',
-            'variantes'
+            'variantes',
+            'stock_total'
         ]
 
         extra_kwargs = {
