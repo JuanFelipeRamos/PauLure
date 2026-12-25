@@ -53,8 +53,8 @@
 }
 
 img {
-  width: 32px;
-  height: 32px;
+  width: 37px;
+  height: 37px;
   margin-right: 8px;
   border-radius: 50%;
 }
@@ -71,7 +71,7 @@ img {
 
 span {
     font-family: var(--font-primaria);
-    font-size: 20px;
+    font-size: 23px;
     color: var(--color-primario);
 }
 

@@ -1,5 +1,5 @@
 from functools import reduce
-from operator import and_, or_
+from operator import or_
 from django.db.models import Q
 from rest_framework.filters import SearchFilter
 
@@ -9,7 +9,6 @@ class SpanishProductSearchFilter(SearchFilter):
         variants = {term}
 
         if len(term) > 4 and term.endswith("es"):
-            # Prueba bases → base y colores → color
             variants.add(term[:-1])
             variants.add(term[:-2])
         elif len(term) > 3 and term.endswith("s"):
@@ -36,8 +35,8 @@ class SpanishProductSearchFilter(SearchFilter):
                 for variant in variants:
                     variant_conditions.append(Q(**{lookup: variant}))
 
-            # Para cada palabra: cualquier variante en nombre o referencia.
+            # para cada palabra: cualquier variante en nombre o referencia.
             term_conditions.append(reduce(or_, variant_conditions))
 
-        # Si el usuario escribió varias palabras, no tienen que coincidir todas.
+        # si el usuario escribió varias palabras, no tienen que coincidir todas.
         return queryset.filter(reduce(or_, term_conditions))

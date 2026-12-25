@@ -42,7 +42,7 @@ watch(textoBusqueda, cargarProductos, { immediate: true })
     </header>
 
     <section class="productos" aria-label="Productos del catálogo">
-      <p v-if="productos.length == 0">Por el momento ese producto no está disponible. Puedes explorar otros productos o volver más adelante.
+      <p v-if="productos.length == 0">Por el momento ese producto no está disponible, revisa si está escrito de forma correcta. Puedes explorar otros productos o volver más adelante.
       </p>
       <ul class="productos__lista">
         <li v-for="producto in productos" :key="producto.id">

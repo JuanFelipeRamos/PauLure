@@ -27,7 +27,7 @@ const beneficios = [
     descripcion: 'Asesoría directa, respuesta instantánea y atención cálida para resolver dudas sobre tonos y texturas.',
   },
   {
-    icono: 'fa-solid fa-truck-arrow-right',
+    icono: 'fa-solid fa-truck',
     titulo: 'Envíos Seguros y Rápidos',
     descripcion: 'Empaque protegido para que tus productos lleguen impecables a tu puerta.',
   },
@@ -79,7 +79,7 @@ onMounted(async () => {
       ordering: '-fecha_creacion'
     });
 
-    productosNuevos.value = response.results.slice(0, 4) ?? response.slice(0, 4);
+    productosNuevos.value = (response.results ?? response).slice(0, 4);
   } catch (error) {
     console.log("error al obtener los 4 productos más recientes: ", error)
   }
@@ -127,12 +127,19 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   <div class="home">
     <!-- bienvenida -->
     <section class="hero" aria-labelledby="hero-titulo">
+      <img class="hero__fondo" src="/img-bolsa-paulure.jpeg" alt="" fetchpriority="high" />
+
       <div class="hero__texto">
-        <h1 id="hero-titulo" class="hero__titulo">Realza tu belleza auténtica con PauLure</h1>
+        <h1 id="hero-titulo" class="hero-titulo-principal">
+          Maquillaje que realza tu belleza,
+          <br>
+          con envíos a toda Colombia
+        </h1>
 
         <p class="hero__descripcion">
-          Descubre nuestra selecta colección de labiales, pestañas y cosméticos en tendencia.
-          Consulta disponibilidad y haz tu pedido directo por WhatsApp sin complicaciones.
+          Labios, ojos, cejas, rostro y mejillas. Explora el catálogo y haz
+          <br>
+          tu pedido directo por WhatsApp
         </p>
 
         <div class="hero__acciones">
@@ -147,15 +154,6 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
           </BaseButton>
         </div>
       </div>
-
-      <figure class="hero__figura">
-        <img
-          class="hero__imagen"
-          src="/img-bolsa-paulure.jpg"
-          alt="Bolsa PauLure sobre una mesa con distintos productos al rededor"
-          fetchpriority="high"
-        />
-      </figure>
     </section>
 
     <!-- beneficios -->
@@ -163,13 +161,13 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
       <h2 id="beneficios-titulo" class="sr-only">Por qué comprar en PauLure</h2>
 
       <ul class="beneficios__lista">
-          <li v-for="beneficio in beneficios" :key="beneficio.titulo" class="beneficio">
-              <span class="beneficio__icono">
-                  <font-awesome-icon :icon="beneficio.icono" aria-hidden="true" />
-              </span>
-              <h3 class="beneficio__titulo">{{ beneficio.titulo }}</h3>
-              <p class="beneficio__descripcion">{{ beneficio.descripcion }}</p>
-          </li>
+        <li v-for="beneficio in beneficios" :key="beneficio.titulo" class="beneficio">
+          <span class="beneficio__icono">
+            <font-awesome-icon :icon="beneficio.icono" aria-hidden="true" />
+          </span>
+          <h3 class="beneficio__titulo">{{ beneficio.titulo }}</h3>
+          <p class="beneficio__descripcion">{{ beneficio.descripcion }}</p>
+        </li>
       </ul>
     </section>
 
@@ -177,7 +175,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
     <section class="categorias" aria-labelledby="categorias-titulo">
       <header class="categorias__encabezado">
         <h2 id="categorias-titulo" class="categorias__titulo">Explora por Categoría</h2>
-        
+
         <div class="contai">
           <router-link to="/catalogo" class="categorias__enlace enlace-animado">
             Ver catálogo completo
@@ -187,11 +185,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
       </header>
 
       <div class="categorias__lista">
-        <TargetaCategoria
-          v-for="categoria in categorias"
-          :key="categoria.id"
-          :categoria="categoria"
-        />
+        <TargetaCategoria v-for="categoria in categorias" :key="categoria.id" :categoria="categoria" />
       </div>
     </section>
 
@@ -203,28 +197,23 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
       </header>
 
       <div class="nuevos__lista">
-        <TarjetaProducto
-          v-for="producto in productosNuevos"
-          :key="producto.id"
-          :producto="producto"
-        />
+        <TarjetaProducto v-for="producto in productosNuevos" :key="producto.id" :producto="producto" />
       </div>
     </section>
 
     <!-- pasos para comprar -->
     <section class="pasos" aria-labelledby="pasos-titulo">
       <header class="pasos__encabezado">
-        <p class="pasos__etiqueta">Experiencia sin fricción</p>
         <h2 id="pasos-titulo" class="pasos__titulo">¿Cómo comprar en PauLure?</h2>
         <p class="pasos__subtitulo">Un proceso rápido, transparente y 100% personalizado para ti.</p>
       </header>
 
       <ul class="pasos__lista">
-          <li v-for="paso in pasos" :key="paso.numero" class="paso">
-              <span class="paso__numero" aria-hidden="true">{{ paso.numero }}</span>
-              <h3 class="paso__titulo">{{ paso.titulo }}</h3>
-              <p class="paso__descripcion">{{ paso.descripcion }}</p>
-          </li>
+        <li v-for="paso in pasos" :key="paso.numero" class="paso">
+          <span class="paso__numero" aria-hidden="true">{{ paso.numero }}</span>
+          <h3 class="paso__titulo">{{ paso.titulo }}</h3>
+          <p class="paso__descripcion">{{ paso.descripcion }}</p>
+        </li>
       </ul>
 
       <div class="pasos__cta">
@@ -239,20 +228,12 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
     <section class="cobertura" aria-labelledby="cobertura-titulo">
       <div class="cobertura__tarjeta">
         <div class="cobertura__info">
-          <p class="cobertura__etiqueta">
-            <font-awesome-icon icon="fa-solid fa-truck" aria-hidden="true" />
-            Entregas en Hatonuevo (La Guajira) y Valledupar (Cesar)
-          </p>
-
           <h2 id="cobertura-titulo" class="cobertura__titulo">
-            Llevamos tu maquillaje a Hatonuevo y Valledupar
+            Llevamos tu maquillaje a cualquier parte de Colombia
           </h2>
 
           <p class="cobertura__descripcion">
-            Recibe tus productos favoritos directo en tu puerta en Hatonuevo y Valledupar.
-            Escríbenos por WhatsApp, elige lo que más te guste y coordinamos contigo la fecha y la
-            hora de tu entrega. Cuidamos cada detalle del embalaje para que tu pedido llegue
-            impecable.
+            Recibe tus productos favoritos directo en tu puerta, realizamos envíos a toda Colombia, con entrega en 30 minutos en Hatonuevo (La Guajira). Cuidamos cada detalle del embalaje para que tu pedido llegue impecable.
           </p>
 
           <ul class="datos">
@@ -276,7 +257,8 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
           <p class="asesoria__texto">
             Envíanos una foto sin filtro y te orientaramos con el match perfecto.
           </p>
-          <BaseButton variant="primary" padding="0 32px" height="38px" :block="false" @click="contactarPorWhatsAppParaTono">
+          <BaseButton variant="primary" padding="0 32px" height="38px" :block="false"
+            @click="contactarPorWhatsAppParaTono">
             <font-awesome-icon icon="fa-solid fa-heart" aria-hidden="true" />
             Asesoría de Tono Gratis
           </BaseButton>
@@ -299,79 +281,63 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   border: 0;
 }
 
+/* ---------- hero ---------- */
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 464px);
-  align-items: center;
-  gap: 48px 64px;
+  place-items: center;
   min-height: calc(90vh - 80px);
-  padding: 0px 30px;
+  padding: 64px 30px;
   background: #fff6fb;
   font-family: var(--font-secundaria);
+  text-align: center;
 }
 
-/* manchas difuminadas del fondo */
-.hero::before,
-.hero::after {
+/* imagen de fondo (decorativa) */
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* velo rosado translúcido sobre la imagen */
+.hero::before {
   content: '';
   position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 227, 236, 1) 0%, rgba(255, 227, 236, 0) 70%);
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 246, 251, 0.5) 0%, rgba(255, 246, 251, 0) 70%),
+    linear-gradient(
+      180deg,
+      rgba(255, 245, 250, 0.85) 0%,
+      rgba(255, 240, 247, 0.62) 55%,
+      rgba(36, 36, 36, 0.726) 100%
+    );
   pointer-events: none;
 }
 
-.hero::before {
-  top: -170px;
-  right: -160px;
-}
-
-.hero::after {
-  bottom: -154px;
-  left: -160px;
-}
-
-.hero__texto,
-.hero__figura {
-  position: relative;
-  z-index: 1;
+.hero__texto {
+  max-width: 52rem;
 }
 
 .hero__acciones {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
-  margin-top: 32px;
+  margin-top: 38px;
 }
 
-.hero__figura {
-  justify-self: end;
-  width: 100%;
-  max-width: 464px;
-  margin: 0;
-}
-
-.hero__imagen {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 28px;
-  background: #f3e8ee;
-  object-fit: cover;
-  box-shadow: 0 20px 50px rgba(92, 18, 56, 0.18);
-}
-
-@media (max-width: 900px) {
+@media (max-width: 540px) {
   .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .hero__figura {
-    justify-self: center;
+    padding: 48px 20px;
   }
 }
 
@@ -520,15 +486,6 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   text-align: center;
 }
 
-.pasos__etiqueta {
-  margin: 0 0 8px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #9a4a6c;
-}
-
 .pasos__titulo {
   margin: 0;
   font-family: var(--font-primaria);
@@ -616,19 +573,6 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   border-radius: 28px;
   background: #fff;
   box-shadow: 0 10px 40px rgba(123, 40, 72, 0.08);
-}
-
-.cobertura__etiqueta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 18px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #ffd9e3;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #5c1238;
 }
 
 .cobertura__titulo {
@@ -730,6 +674,291 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   .cobertura__tarjeta {
     grid-template-columns: 1fr;
     padding: 28px 22px;
+  }
+}
+
+/* para móviles */
+
+@media (max-width: 540px) {
+  /* ---------- Hero ---------- */
+  .hero {
+    align-items: end;
+    justify-items: start;
+    min-height: 540px;
+    padding: 32px 16px 28px;
+    text-align: left;
+  }
+
+  .hero__fondo {
+    object-position: 70% center;
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(40, 15, 28, 0) 0%,
+      rgba(40, 15, 28, 0.3) 45%,
+      rgba(40, 15, 28, 0.88) 100%
+    );
+  }
+
+  .hero__texto {
+    width: 100%;
+  }
+
+  .hero__texto br {
+    display: none;
+  }
+
+  .hero-titulo-principal {
+    margin: 0 0 14px;
+    padding-bottom: 18px;
+    font-size: clamp(1.75rem, 8.5vw, 2.25rem);
+    line-height: 1.2;
+    text-align: left;
+    color: #fff;
+  }
+
+  .hero__descripcion {
+    display: none;
+  }
+
+  .hero__acciones {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  /* ---------- Beneficios ---------- */
+  .beneficios {
+    padding: 24px 16px 32px;
+  }
+
+  .beneficios__lista {
+    gap: 12px;
+  }
+
+  .beneficio {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'icono titulo'
+      'icono descripcion';
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px;
+    border-radius: 16px;
+    text-align: left;
+  }
+
+  .beneficio__icono {
+    grid-area: icono;
+    align-self: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .beneficio__titulo {
+    grid-area: titulo;
+    margin: 0 0 2px;
+    font-family: var(--font-secundaria);
+    font-size: 0.9375rem;
+    color: #2f2227;
+  }
+
+  .beneficio__descripcion {
+    grid-area: descripcion;
+    font-size: 0.8125rem;
+  }
+
+  /* ---------- Categorías ---------- */
+  .categorias {
+    padding: 32px 16px 36px;
+  }
+
+  .categorias__encabezado {
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .categorias__titulo {
+    font-size: 1.125rem;
+  }
+
+  .categorias__enlace,
+  .contai {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .categorias__lista {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .categorias__lista > :nth-child(n + 5) {
+    display: none;
+  }
+
+  /* ---------- Lo más nuevo ---------- */
+  .nuevos {
+    padding: 32px 16px 40px;
+  }
+
+  .nuevos__encabezado {
+    margin-bottom: 24px;
+  }
+
+  .nuevos__titulo {
+    font-size: 1.5rem;
+  }
+
+  .nuevos__subtitulo {
+    font-size: 0.8125rem;
+  }
+
+  .nuevos__lista {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* ---------- Cómo comprar ---------- */
+  .pasos {
+    padding: 32px 16px 36px;
+  }
+
+  .pasos__encabezado {
+    margin-bottom: 24px;
+  }
+
+  .pasos__titulo {
+    font-size: 1.5rem;
+  }
+
+  .pasos__subtitulo {
+    font-size: 0.8125rem;
+  }
+
+  .pasos__lista {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .paso {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'numero titulo'
+      'numero descripcion';
+    column-gap: 16px;
+    align-items: start;
+    padding: 18px 16px;
+    border-radius: 16px;
+    text-align: left;
+  }
+
+  .paso__numero {
+    grid-area: numero;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1.125rem;
+  }
+
+  .paso__titulo {
+    grid-area: titulo;
+    margin: 0 0 4px;
+    font-size: 1.0625rem;
+  }
+
+  .paso__descripcion {
+    grid-area: descripcion;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .pasos__cta {
+    margin-top: 24px;
+  }
+
+  .pasos__cta :deep(.btn) {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  /* ---------- Cobertura ---------- */
+  .cobertura {
+    padding: 16px 16px 32px;
+  }
+
+  .cobertura__tarjeta {
+    gap: 16px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .cobertura__info {
+    padding: 22px 20px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgba(123, 40, 72, 0.08);
+  }
+
+  .cobertura__titulo {
+    margin-bottom: 12px;
+    font-size: 1.375rem;
+  }
+
+  .cobertura__descripcion {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .datos {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(123, 40, 72, 0.1);
+  }
+
+  .dato {
+    gap: 10px;
+  }
+
+  .dato__icono {
+    width: auto;
+    height: auto;
+    margin-top: 2px;
+    background: none;
+    font-size: 0.875rem;
+  }
+
+  .dato__titulo,
+  .dato__detalle {
+    display: inline;
+    font-size: 0.8125rem;
+  }
+
+  .dato__titulo::after {
+    content: ': ';
+  }
+
+  .asesoria {
+    padding: 22px 20px;
+    border-radius: 20px;
+  }
+
+  .asesoria :deep(.btn) {
+    width: 100%;
+    padding: 0 16px;
   }
 }
 

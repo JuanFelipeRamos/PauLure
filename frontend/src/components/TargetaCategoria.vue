@@ -88,4 +88,60 @@ defineProps({
   outline-offset: 2px;
 }
 
+@media (max-width: 540px) {
+  .tarjeta {
+    position: relative;
+    aspect-ratio: 0.93 / 1;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  .tarjeta__imagen {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .tarjeta__cuerpo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.6));
+  }
+
+  .tarjeta__titulo {
+    margin: 0;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.15;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .tarjeta__descripcion {
+    display: none;
+  }
+
+  .tarjeta__enlace {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: auto;
+    padding: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+  }
+
+  .tarjeta__enlace:hover {
+    background: transparent;
+  }
+}
+
 </style>

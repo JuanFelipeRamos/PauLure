@@ -31,6 +31,7 @@ import {
     faHeadset,
     faTruck,
     faChevronDown,
+    faPalette,
 } from '@fortawesome/free-solid-svg-icons'
 
 import {
@@ -41,6 +42,7 @@ import {
     faInstagram,
     faFacebook,
     faTiktok,
+    faWhatsapp,
 } from '@fortawesome/free-brands-svg-icons'
 
 library.add(
@@ -73,7 +75,9 @@ library.add(
     faInstagram,
     faFacebook,
     faTiktok,
+    faWhatsapp,
     faChevronDown,
+    faPalette,
 )
 
 const app = createApp(App)

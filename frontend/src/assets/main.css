@@ -33,13 +33,19 @@
 }
 
 /*estilos de título y descripcrión de hero para cualquier vista*/
-.hero__titulo {
+.hero__titulo, .hero-titulo-principal {
   margin: 0 0 24px;
   font-family: var(--font-primaria);
-  font-size: clamp(2rem, 4.5vw, 2.35rem);
+  font-size: clamp(2rem, 4.5vw, 2.22rem);
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-primario);
+}
+
+.hero-titulo-principal {
+  font-size: 55px;
+  font-weight: 500;
+  line-height: 1.05;
 }
 
 .hero__descripcion {

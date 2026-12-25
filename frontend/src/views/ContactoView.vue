@@ -25,7 +25,7 @@ const preguntas = [
     id: 1,
     pregunta: '¿Cómo hago un pedido si no hay carrito de compras?',
     respuesta:
-      'Es muy sencillo y personalizado: exploras nuestro catálogo web, seleccionas los productos de tu agrado y haces clic en el botón “Consultar o Pedir por WhatsApp”. Confirmamos la disponibilidad exacta, resolvemos cualquier inquietud sobre texturas o tonalidades y tomamos tus datos de envío de forma inmediata.',
+      'Es muy sencillo y personalizado: exploras nuestro catálogo web, seleccionas los productos de tu agrado y haces clic en el botón “Consultar por WhatsApp”. Confirmamos la disponibilidad exacta, resolvemos cualquier inquietud sobre texturas o tonalidades y tomamos tus datos de envío de forma inmediata.',
     abierta: true,
   },
   {
@@ -65,11 +65,6 @@ const preguntas = [
       </figure>
 
       <div class="esencia__texto">
-        <p class="esencia__etiqueta">
-          <font-awesome-icon icon="fa-regular fa-circle-check" aria-hidden="true" />
-          Nuestra esencia y origen
-        </p>
-
         <h2 id="esencia-titulo" class="esencia__titulo">
           De una idea entre dos, a una marca con grandes sueños
         </h2>
@@ -115,7 +110,7 @@ const preguntas = [
           <h3 class="canal__titulo">Atención por WhatsApp</h3>
           <p class="canal__texto">
             Resolvemos dudas sobre tonos, compatibilidad con tu piel y formalizamos tus pedidos en
-            tiempo real con la asesora experta de belleza.
+            tiempo real.
           </p>
 
           <address class="linea">
@@ -184,7 +179,7 @@ const preguntas = [
     <!-- ---------- preguntas frecuentes ---------- -->
     <section class="faq" aria-labelledby="faq-titulo">
       <header class="seccion__encabezado">
-        <h2 id="faq-titulo" class="seccion__titulo seccion__titulo--grande">Preguntas Frecuentes</h2>
+        <h2 id="faq-titulo" class="seccion__titulo">Preguntas Frecuentes</h2>
         <p class="seccion__subtitulo">Todo lo que necesitas saber para comprar con total tranquilidad.</p>
       </header>
 
@@ -259,18 +254,6 @@ const preguntas = [
   box-shadow: 0 20px 50px rgba(92, 18, 56, 0.18);
 }
 
-.esencia__etiqueta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 8px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #9a4a6c;
-}
-
 .esencia__titulo {
   margin: 0 0 14px;
   font-family: var(--font-primaria);
@@ -298,10 +281,6 @@ const preguntas = [
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-primario);
-}
-
-.seccion__titulo--grande {
-  font-size: clamp(2rem, 4vw, 2.5rem);
 }
 
 .seccion__subtitulo {

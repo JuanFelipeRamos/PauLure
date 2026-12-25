@@ -6,6 +6,7 @@ from django.db import transaction
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.exceptions import ValidationError
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import OrderingFilter
 from .serializers import ProductosSerializers, VarianteProductoSerializer
 from .models import Productos, VarianteProducto
 from .utils import borrar_imagen_cloudinary
@@ -18,6 +19,7 @@ class ProductosViewSet(viewsets.ModelViewSet):
     filter_backends = [
         DjangoFilterBackend,
         SpanishProductSearchFilter,
+        OrderingFilter
     ]
     filterset_fields = ['categoria']
     search_fields = ['nombre', 'referencia']

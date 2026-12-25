@@ -60,7 +60,7 @@ const redes = [
                     </li>
                     <li class="info">
                         <font-awesome-icon class="info__icono" icon="fa-solid fa-truck" aria-hidden="true" />
-                        <span>Envíos a Hatonuevo y Valledupar (próximamente envíos nacionales)</span>
+                        <span>Envíos nacionales, entrega rápida en Hatonuevo (La Guajira)</span>
                     </li>
                 </ul>
             </section>
@@ -68,7 +68,7 @@ const redes = [
             <section aria-labelledby="footer-redes">
                 <h2 id="footer-redes" class="footer__titulo">Síguenos</h2>
                 <p class="footer__texto">
-                    Conoce nuestras últimas colecciones e interactúa más con nosotros.
+                    Conoce nuestros últimos productos e interactúa más con nosotros.
                 </p>
 
                 <ul class="redes">
@@ -114,7 +114,7 @@ const redes = [
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 32px;
-  padding: 52px 24px 72px;
+  padding: 50px 24px 45px;
 }
 
 .footer__logo {
@@ -124,7 +124,7 @@ const redes = [
 
 .footer__logo-imagen {
   display: block;
-  width: 102px;
+  width: 90px;
   height: auto;
 }
 
@@ -232,6 +232,22 @@ const redes = [
 .legal__enlace {
   text-decoration: none;
   color: #4a3a41;
+}
+
+@media (max-width: 540px) {
+  .footer__logo {
+    justify-self: left;
+  }
+
+  .footer__texto {
+    display: none;
+  }
+
+  .legal {
+    margin: 14px 0;
+    flex-direction: column;
+    gap: 12px;
+  }
 }
 
 </style>
