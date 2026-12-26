@@ -306,7 +306,6 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   object-position: center;
 }
 
-/* velo rosado translúcido sobre la imagen */
 .hero::before {
   content: '';
   position: absolute;

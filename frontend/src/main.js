@@ -32,6 +32,8 @@ import {
     faTruck,
     faChevronDown,
     faPalette,
+    faBoxArchive,
+    faHouse,
 } from '@fortawesome/free-solid-svg-icons'
 
 import {
@@ -78,6 +80,8 @@ library.add(
     faWhatsapp,
     faChevronDown,
     faPalette,
+    faBoxArchive,
+    faHouse,
 )
 
 const app = createApp(App)

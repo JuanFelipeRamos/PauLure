@@ -13,7 +13,6 @@ const relacionados = ref([])
 const cargando = ref(true)
 const imagenActiva = ref(0)
 
-// TODO: revisa que estas ventajas sean ciertas para tu negocio
 const ventajas = [
   { icono: 'fa-solid fa-truck', texto: 'Envíos seguros a toda Colombia' },
   { icono: 'fa-solid fa-headset', texto: 'Atención inmediata por WhatsApp' },
@@ -42,7 +41,6 @@ const precioFormateado = computed(() => {
   return `$${new Intl.NumberFormat('es-CO', { useGrouping: 'always' }).format(valor)} COP`
 })
 
-// ---------- Carga ----------
 const cargar = async (id) => {
   cargando.value = true
   producto.value = null
@@ -56,7 +54,6 @@ const cargar = async (id) => {
     cargando.value = false
   }
 
-  // "quizás te guste": los productos más recientes, sin el actual
   try {
     const response = await obtenerProductos({
       ordering: '-fecha_creacion'
@@ -225,7 +222,6 @@ const targetaEstado = computed(() => {
   color: #4a3a41;
 }
 
-/* ---------- mensajes de carga / no encontrado ---------- */
 .mensaje {
   padding: 20px 0;
   text-align: center;
@@ -239,7 +235,6 @@ const targetaEstado = computed(() => {
   color: var(--color-primario);
 }
 
-/* ---------- disposición principal ---------- */
 .producto {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);

@@ -453,7 +453,7 @@ const preguntas = [
   color: #6b5560;
 }
 
-/* Horario */
+/* horario */
 .horario {
   margin: 0;
 }

@@ -4,6 +4,7 @@ import FooterComponent from '@/components/FooterComponent.vue'
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import TargetaCategoria from '@/components/TargetaCategoria.vue'
 import TarjetaProducto from '@/components/TarjetaProducto.vue'
+import MenuMovil from '@/components/MenuMovil.vue'
 
 import LoginAdmin from '@/views/admin/LoginAdmin.vue'
 import AdminLayout from '@/layouts/AdminLayout.vue'

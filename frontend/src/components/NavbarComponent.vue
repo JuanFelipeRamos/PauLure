@@ -3,11 +3,13 @@ import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router'
 import { whatsappUrl } from '@/config/contacto';
 import BaseButton from './BaseButton.vue';
+import MenuMovil from './MenuMovil.vue';
 
 const route = useRoute()
 const router = useRouter()
 
 const busqueda = ref(route.query.search ?? '')
+const menuAbierto = ref(false)
 
 // si la URL cambia (botón atrás, otro enlace), el input se actualiza
 watch(() => route.query.search, (valor) => {
@@ -26,7 +28,14 @@ const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,
 
 <template>
     <header class="navbar">
-        <button class="navbar__menu" type="button" aria-label="Menú de navegación">
+        <button
+            class="navbar__menu"
+            type="button"
+            aria-label="Menú de navegación"
+            aria-controls="menu-movil"
+            :aria-expanded="menuAbierto"
+            @click="menuAbierto = true"
+        >
             <span class="navbar__menu-lineas" aria-hidden="true">
                 <span></span>
                 <span></span>
@@ -34,10 +43,10 @@ const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,
             </span>
         </button>
 
-        <div class="navbar__logo">
+        <router-link to="/" class="navbar__logo">
             <img class="navbar__logo-imagen" src="/logo-paulure.jpg" alt="" />
             <span class="navbar__logo-texto">PauLure</span>
-        </div>
+        </router-link>
       
         <nav class="navbar__nav" aria-label="Navegación principal">
             <ul class="navbar__lista">
@@ -76,6 +85,7 @@ const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,
                 <span class="navbar__texto-whatsapp-movil">WhatsApp</span>
             </BaseButton>
         </div>
+        <MenuMovil :abierto="menuAbierto" @cerrar="menuAbierto = false" />
     </header>
 </template>
 
@@ -162,7 +172,7 @@ const contactarPorWhatsApp = () => window.open(whatsappUrl, '_blank', 'noopener,
 
 .navbar__enlace:focus-visible,
 .navbar__logo:focus-visible {
-  outline: 3px solid var(--color-foco, rgba(123, 40, 72, 0.35));
+  outline: 3px solid rgba(123, 40, 72, 0.35);
   outline-offset: 3px;
   border-radius: 8px;
 }
