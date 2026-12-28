@@ -215,4 +215,80 @@ onMounted(async () => {
   list-style: none;
 }
 
+@media (max-width: 540px) {
+  .catalogo {
+    min-height: 0;
+    padding: 16px 16px 14px;
+  }
+
+  .catalogo::before,
+  .catalogo::after {
+    display: none;
+  }
+
+  .encabezado {
+    margin-bottom: 18px;
+  }
+
+  .hero__titulo {
+    margin-bottom: 6px;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  .hero__descripcion {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .filtros__lista {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .filtros__lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filtros__lista li {
+    flex: 0 0 auto;
+  }
+
+  .filtros__lista :deep(.btn) {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .filtros__contador {
+    justify-content: flex-end;
+    font-size: 0.75rem;
+    margin-top: 10px;
+  }
+
+  .productos {
+    margin-top: 18px;
+    margin-bottom: 30px;
+  }
+
+  .productos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+}
+
 </style>

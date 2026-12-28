@@ -1,8 +1,7 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import AdminFiltrosModal from '@/components/admin/AdminFiltrosModal.vue'
 import BaseButton from '@/components/BaseButton.vue'
-import api from '@/services/axios'
 import { obtenerProductos } from '@/services/productos'
 import { obtenerCategorias } from '@/services/categorias'
 
@@ -10,43 +9,81 @@ const productos = ref([])
 const categorias = ref([])
 const modalAbierto = ref(false)
 const filtroActivo = ref(null)
+const productoABuscar = ref('')
+const busquedaAplicada = ref('')
 
 const formatoPrecio = (valor) => `$${new Intl.NumberFormat('es-CO').format(valor)} COP`
 
-const aplicarFiltro = (filtro) => {
+const productosFiltrados = computed(() => {
+  const params = filtroActivo.value?.params
+
+  if (params?.estado === 'disponible') {
+    return productos.value.filter((producto) => producto.stock_total > 0)
+  }
+
+  if (params?.estado === 'agotado') {
+    return productos.value.filter((producto) => producto.stock_total === 0)
+  }
+
+  if (params?.categoria != null) {
+    return productos.value.filter(
+      (producto) => String(producto.categoria) === String(params.categoria),
+    )
+  }
+
+  return productos.value
+})
+
+const aplicarFiltro = async (filtro) => {
+  productoABuscar.value = ''
+  busquedaAplicada.value = ''
   filtroActivo.value = filtro
   modalAbierto.value = false
+
+  try {
+    await cargarProductos()
+  } catch (error) {
+    console.error('Error al aplicar el filtro de productos:', error)
+  }
+}
+
+const cargarProductos = async () => {
+  const categoria = filtroActivo.value?.params?.categoria
+  const productosData = await obtenerProductos({
+    ordering: '-fecha_creacion',
+    search: busquedaAplicada.value || undefined,
+    ...(categoria != null ? { categoria } : {}),
+  })
+
+  if (!productosData) {
+    console.error('No se pudieron cargar los productos.')
+    return
+  }
+
+  productos.value = productosData.results ?? productosData
+}
+
+const filtrarPorNombreORef = async () => {
+  busquedaAplicada.value = productoABuscar.value.trim()
+  filtroActivo.value = null
+  try {
+    await cargarProductos()
+  } catch (error) {
+    console.error('Error al buscar productos:', error)
+  }
 }
 
 onMounted(async () => {
   try {
-    const [productosData, categoriasData] = await Promise.all([
-      obtenerProductos(),
-      obtenerCategorias()
+    const [categoriasData] = await Promise.all([
+      obtenerCategorias(),
+      cargarProductos(),
     ])
-
-    productos.value = productosData.results ?? productosData
-    console.log(productos.value)
     categorias.value = categoriasData.results ?? categoriasData
   } catch (error) {
-    console.log(error)
+    console.error('Error al cargar los productos recientes:', error)
   }
 })
-
-const productoABuscar = ref("");
-
-// para filtrar por nombre o referencia desde la barra de búsqueda
-const filtarPorNombreORef = async () => {
-  try {
-    if (productoABuscar.value.toUpperCase().includes("PAU")) {
-      const response = await api.get()
-    } else {
-      
-    }
-  } catch (error) {
-    
-  }
-}
 
 </script>
 
@@ -61,10 +98,12 @@ const filtarPorNombreORef = async () => {
     />
 
     <header class="productos__encabezado">
-      <h2 id="productos-titulo" class="productos__titulo">Productos</h2>
+      <h2 id="productos-titulo" class="productos__titulo">
+        Productos <span>- {{ productosFiltrados.length }}</span>
+      </h2>
 
       <div class="productos__herramientas">
-        <form class="buscador" role="search" @submit.prevent="filtarPorNombreORef">
+        <form class="buscador" role="search" @submit.prevent="filtrarPorNombreORef">
           <label class="sr-only" for="buscar-producto">Buscar por nombre</label>
           <font-awesome-icon
             class="buscador__icono"
@@ -80,7 +119,7 @@ const filtarPorNombreORef = async () => {
           />
         </form>
 
-        <BaseButton variant="secondary" size="sm" :block="false" @click="modalAbierto = true">
+        <BaseButton variant="primary" size="sm" :block="false" @click="modalAbierto = true">
           <font-awesome-icon class="icono-boton" icon="fa-solid fa-filter" aria-hidden="true" />
           Filtros
         </BaseButton>
@@ -101,14 +140,16 @@ const filtarPorNombreORef = async () => {
         </thead>
 
         <tbody>
+          <tr v-if="productosFiltrados.length === 0">
+            <td class="tabla__vacia" colspan="6">No se encontraron productos.</td>
+          </tr>
           <tr
-            v-for="producto in productos"
+            v-for="producto in productosFiltrados"
             :key="producto.id"
             :class="{ 'fila--agotado': producto.stock === 0 }"
           >
             <th scope="row">
               <div class="producto">
-                <!-- alt vacío: el nombre del producto ya está al lado como texto -->
                 <img
                   class="producto__imagen"
                   :src="producto.imagenes[0].imagen || undefined"
@@ -170,7 +211,7 @@ const filtarPorNombreORef = async () => {
 .productos {
   overflow: hidden;
   border-radius: 24px;
-  background: var(--color-superficie, #fff);
+  background: #fff;
   box-shadow: 0 10px 40px rgba(123, 40, 72, 0.06);
 }
 
@@ -197,10 +238,6 @@ const filtarPorNombreORef = async () => {
   gap: 8px;
 }
 
-.icono-boton {
-  margin-right: 8px;
-}
-
 .buscador {
   position: relative;
 }
@@ -211,7 +248,7 @@ const filtarPorNombreORef = async () => {
   left: 14px;
   transform: translateY(-50%);
   font-size: 0.875rem;
-  color: var(--color-texto-suave, #8a6b79);
+  color: #8a6b79;
   pointer-events: none;
 }
 
@@ -231,13 +268,13 @@ const filtarPorNombreORef = async () => {
 }
 
 .buscador__input::placeholder {
-  color: var(--color-texto-suave, #8a6b79);
+  color: #8a6b79;
   font-size: 13px;
 }
 
 .buscador__input:focus-visible {
   outline: none;
-  border-color: var(--color-primario, #7b2848);
+  border-color: var(--color-primario);
   background: #fff;
 }
 
@@ -261,7 +298,7 @@ const filtarPorNombreORef = async () => {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #6b5b62;
-  font-family: var(--font-primaria);;
+  font-family: var(--font-primaria);
 }
 
 .th-corto {
@@ -359,7 +396,7 @@ const filtarPorNombreORef = async () => {
 
 .estado--disponible {
   background: #ffd9e3;
-  color: var(--color-primario-oscuro, #5c1238);
+  color: var(--color-primario);
 }
 
 .estado--agotado {
@@ -395,6 +432,7 @@ const filtarPorNombreORef = async () => {
 }
 
 .accion:focus-visible {
-  outline: 2px solid var(--color-primario, #7b2848);
+  outline: 2px solid var(--color-primario);
 }
+
 </style>

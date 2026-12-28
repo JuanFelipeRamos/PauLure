@@ -1,4 +1,3 @@
-<!-- src/components/admin/FiltrosModal.vue -->
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import BaseButton from '@/components/BaseButton.vue'
@@ -15,10 +14,6 @@ const seleccion = ref(props.seleccionada)
 
 const grupos = computed(() =>
     [
-        {
-        titulo: 'Ordenar',
-        opciones: [{ id: 'recientes', etiqueta: 'Más recientes', params: { orden: 'recientes' } }],
-        },
         {
         titulo: 'Estado',
         opciones: [
@@ -111,9 +106,9 @@ const clickFuera = (evento) => {
   padding: 0;
   border: 0;
   border-radius: 24px;
-  background: var(--color-superficie, #fff);
+  background: #fff;
   box-shadow: 0 24px 60px rgba(92, 18, 56, 0.25);
-  font-family: var(--fuente-texto, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-family: var(--font-secundaria);
   color: #2f2227;
 }
 
@@ -140,7 +135,7 @@ const clickFuera = (evento) => {
 
 .modal__titulo {
   margin: 0;
-  font-family: var(--fuente-titulo, 'Playfair Display', Georgia, serif);
+  font-family: var(--font-primaria);
   font-size: 1.5rem;
   font-weight: 500;
   color: #2f2227;
@@ -166,7 +161,7 @@ const clickFuera = (evento) => {
 }
 
 .modal__cerrar:focus-visible {
-  outline: 2px solid var(--color-primario, #7b2848);
+  outline: 2px solid var(--color-primario);
 }
 
 .grupo {
@@ -184,7 +179,7 @@ const clickFuera = (evento) => {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-texto-suave, #8a6b79);
+  color: #8a6b79;
 }
 
 .grupo__opciones {
@@ -224,12 +219,12 @@ const clickFuera = (evento) => {
 }
 
 .opcion__radio:checked + .opcion__texto {
-  background: var(--color-primario-oscuro, #5c1238);
+  background: var(--color-primario);
   color: #fff;
 }
 
 .opcion__radio:focus-visible + .opcion__texto {
-  outline: 3px solid var(--color-foco, rgba(123, 40, 72, 0.35));
+  outline: 3px solid rgba(123, 40, 72, 0.35);
   outline-offset: 2px;
 }
 

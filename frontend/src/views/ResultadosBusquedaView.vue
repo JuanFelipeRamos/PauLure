@@ -125,4 +125,43 @@ watch(textoBusqueda, cargarProductos, { immediate: true })
   list-style: none;
 }
 
+@media (max-width: 540px) {
+  .catalogo {
+    min-height: 0;
+    padding: 16px 16px 14px;
+  }
+
+  .catalogo::before,
+  .catalogo::after {
+    display: none;
+  }
+
+  .encabezado {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hero__titulo {
+    margin-bottom: 0;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .filtros__contador {
+    justify-self: end;
+    padding: 0;
+    background: transparent;
+    font-size: 0.75rem;
+    margin-top: 10px;
+  }
+
+  .productos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+    margin-bottom: 30px;
+  }
+}
+
 </style>

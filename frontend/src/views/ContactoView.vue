@@ -560,8 +560,23 @@ const preguntas = [
     grid-template-columns: 1fr;
   }
 
+  .canal__cabecera {
+    display: none;
+  }
+
   .pregunta {
     padding: 20px;
+  }
+
+  .hero__titulo {
+    margin-bottom: 6px;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  .hero__descripcion {
+    font-size: 0.8125rem;
+    line-height: 1.6;
   }
 }
 

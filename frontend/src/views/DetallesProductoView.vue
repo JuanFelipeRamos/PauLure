@@ -383,7 +383,6 @@ const targetaEstado = computed(() => {
   line-height: 1.55;
 }
 
-/* ---------- tonos (radios con apariencia de tarjeta) ---------- */
 .tonos {
   min-width: 0;
   margin: 0 0 22px;
@@ -570,12 +569,211 @@ const targetaEstado = computed(() => {
 }
 
 @media (max-width: 540px) {
-  .relacionados__lista {
-    grid-template-columns: 1fr;
+  .detalle {
+    min-height: 0;
+    padding: 16px 16px 80px;
   }
 
-  .compra {
-    padding: 20px;
+  .producto {
+    gap: 18px;
+  }
+
+  .info {
+    min-width: 0;
+    margin-top: 12px;
+  }
+
+  .galeria__imagen {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .miniaturas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 82px));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .miniaturas li {
+    min-width: 0;
+  }
+
+  .miniatura {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .textoImgAgotado {
+    right: 12px;
+    bottom: 18px;
+    left: 12px;
+    transform: none;
+    padding: 8px 12px;
+    text-align: center;
+  }
+
+  .info__fila {
+    gap: 8px;
+  }
+
+  .info__titulo {
+    margin-top: 12px;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+
+  .info__precio {
+    margin: 22px 0 18px;
+    font-size: 2rem;
+  }
+
+  .info__descripcion {
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .tonos {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+    padding: 12px 14px 14px;
+    border: 1px solid #f8dce5;
+    border-radius: 16px;
+    background: #fdfafa;
+  }
+
+  .tonos__titulo {
+    display: block;
+    float: left;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .tonos__lista {
+    clear: both;
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    gap: 10px 12px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .tonos__lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tono {
+    flex: 0 0 64px;
+  }
+
+  .tono__contenido {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    text-align: center;
+  }
+
+  .tono__contenido--sin-stock {
+    background: transparent;
+  }
+
+  .tono__color {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tono__texto {
+    justify-items: center;
+    line-height: 1.35;
+  }
+
+  .tono__nombre,
+  .tono__stock {
+    font-size: 0.6875rem;
+    font-weight: 400;
+  }
+
+  .compra__o__preguntar__disponibilidad {
+    margin-bottom: 16px;
+    padding: 16px;
+    border: 1px solid #c9f5df;
+    border-radius: 16px;
+    background: #f3fbf7;
+    box-shadow: 0 3px 12px rgba(27, 139, 87, 0.06);
+  }
+
+  .compra__o__preguntar__titulo {
+    margin-bottom: 4px;
+    font-family: var(--font-secundaria);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #242424;
+  }
+
+  .compra__o__preguntar__disponibilidad__texto {
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .ventajas {
+    gap: 10px;
+  }
+
+  .ventaja {
+    min-height: 45px;
+    padding: 10px 12px;
+    border: 1px solid #f1f1f1;
+    border-radius: 13px;
+    background: #fbfbfb;
+    font-size: 0.85rem;
+  }
+
+  .relacionados {
+    margin-top: 20px;
+    padding-top: 44px;
+    border-top: 1px solid #f8dce5;
+  }
+
+  .relacionados__encabezado {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .relacionados__titulo {
+    font-size: 1.25rem;
+  }
+
+  .contai {
+    flex-shrink: 0;
+    gap: 3px;
+    font-size: 0.6875rem;
+  }
+
+  .enlace-flecha {
+    font-size: 0.82rem;
+  }
+
+  .relacionados__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 14px;
   }
 }
 

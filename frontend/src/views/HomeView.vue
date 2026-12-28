@@ -205,7 +205,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
     <section class="pasos" aria-labelledby="pasos-titulo">
       <header class="pasos__encabezado">
         <h2 id="pasos-titulo" class="pasos__titulo">¿Cómo comprar en PauLure?</h2>
-        <p class="pasos__subtitulo">Un proceso rápido, transparente y 100% personalizado para ti.</p>
+        <p class="pasos__subtitulo">Un proceso rápido y 100% personalizado para ti.</p>
       </header>
 
       <ul class="pasos__lista">
@@ -601,7 +601,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
 
 .dato {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
@@ -790,7 +790,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   .categorias__enlace,
   .contai {
     flex-shrink: 0;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     white-space: nowrap;
   }
 
@@ -935,7 +935,6 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
   .dato__icono {
     width: auto;
     height: auto;
-    margin-top: 2px;
     background: none;
     font-size: 0.875rem;
   }
