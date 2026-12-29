@@ -88,13 +88,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="productos" aria-labelledby="productos-titulo">
+  <section class="productos" aria-labelledby="productos-titulo" v-revelar>
     <AdminFiltrosModal
       v-if="modalAbierto"
       :categorias="categorias"
       :seleccionada="filtroActivo?.id"
       @aplicar="aplicarFiltro"
       @cerrar="modalAbierto = false"
+      v-revelar
     />
 
     <header class="productos__encabezado">

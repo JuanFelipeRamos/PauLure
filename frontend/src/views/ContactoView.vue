@@ -55,7 +55,7 @@ const preguntas = [
     </header>
 
     <section class="esencia" aria-labelledby="esencia-titulo">
-      <figure class="esencia__figura">
+      <figure class="esencia__figura" v-revelar>
         <img
           class="esencia__imagen"
           src="@/assets/images/info-paulure.webp"
@@ -64,7 +64,7 @@ const preguntas = [
         />
       </figure>
 
-      <div class="esencia__texto">
+      <div class="esencia__texto" v-revelar>
         <h2 id="esencia-titulo" class="esencia__titulo">
           De una idea entre dos, a una marca con grandes sueños
         </h2>
@@ -97,7 +97,7 @@ const preguntas = [
         </p>
       </header>
 
-      <div class="canales__rejilla">
+      <div class="canales__rejilla" v-revelar>
         <!-- WhatsApp -->
         <article class="canal">
           <div class="canal__cabecera">
@@ -183,7 +183,7 @@ const preguntas = [
         <p class="seccion__subtitulo">Todo lo que necesitas saber para comprar con total tranquilidad.</p>
       </header>
 
-      <div class="faq__lista">
+      <div class="faq__lista" v-revelar>
         <details
           v-for="item in preguntas"
           :key="item.id"
@@ -236,7 +236,7 @@ const preguntas = [
   grid-template-columns: minmax(260px, 450px) minmax(0, 1fr);
   align-items: center;
   gap: 32px 52px;
-  padding: 40px 20px 56px;
+  padding: 40px 180px 56px;
   background: #fef4f9;
 }
 
@@ -292,7 +292,7 @@ const preguntas = [
 
 /* ---------- canales de contacto ---------- */
 .canales {
-  padding: 48px 20px 88px;
+  padding: 48px 180px 88px;
   background: #fff8fc;
 }
 
@@ -481,7 +481,7 @@ const preguntas = [
 
 /* ---------- preguntas frecuentes ---------- */
 .faq {
-  padding: 56px 20px 72px;
+  padding: 56px 180px 72px;
   background: #fdf2f7;
 }
 
@@ -577,6 +577,15 @@ const preguntas = [
   .hero__descripcion {
     font-size: 0.8125rem;
     line-height: 1.6;
+  }
+}
+
+@media (max-width: 540px) {
+  .esencia,
+  .canales,
+  .faq {
+    padding-right: 16px;
+    padding-left: 16px;
   }
 }
 

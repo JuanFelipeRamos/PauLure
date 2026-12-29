@@ -91,7 +91,7 @@ const targetaEstado = computed(() => {
   <div class="detalle">
     <p v-if="cargando" class="mensaje" role="status">Cargando producto…</p>
 
-    <article v-else-if="producto" class="producto" aria-labelledby="producto-titulo">
+    <article v-else-if="producto" class="producto" aria-labelledby="producto-titulo" v-revelar>
       <!-- ---------- galería ---------- -->
       <section class="galeria" aria-label="Imágenes del producto">
         <figure class="galeria__principal">
@@ -179,7 +179,7 @@ const targetaEstado = computed(() => {
     </section>
 
     <!-- ---------- quizás te guste ---------- -->
-    <section v-if="relacionados.length" class="relacionados" aria-labelledby="relacionados-titulo">
+    <section v-if="relacionados.length" class="relacionados" aria-labelledby="relacionados-titulo" v-revelar>
       <header class="relacionados__encabezado">
         <h2 id="relacionados-titulo" class="relacionados__titulo">Quizás te guste...</h2>
 

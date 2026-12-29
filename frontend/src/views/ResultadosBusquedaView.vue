@@ -46,7 +46,7 @@ watch(textoBusqueda, cargarProductos, { immediate: true })
       </p>
       <ul class="productos__lista">
         <li v-for="producto in productos" :key="producto.id">
-          <TarjetaProducto :producto="producto" />
+          <TarjetaProducto :producto="producto" v-revelar="index * 80" />
         </li>
       </ul>
     </section>

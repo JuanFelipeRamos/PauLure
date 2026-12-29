@@ -80,7 +80,7 @@ onMounted(async () => {
       </p>
     </header>
 
-    <section class="filtros" aria-label="Filtrar productos por categoría">
+    <section class="filtros" aria-label="Filtrar productos por categoría" v-revelar>
       <ul class="filtros__lista">
         <li>
           <BaseButton
@@ -117,7 +117,7 @@ onMounted(async () => {
       </p>
       <ul class="productos__lista">
         <li v-for="producto in productos" :key="producto.id">
-          <TarjetaProducto :producto="producto" />
+          <TarjetaProducto :producto="producto" v-revelar="index * 80" />
         </li>
       </ul>
     </section>

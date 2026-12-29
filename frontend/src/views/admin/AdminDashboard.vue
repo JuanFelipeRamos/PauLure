@@ -77,7 +77,7 @@ const gestionarCategorias = () => router.push('/adminlayout/AdminCategorias')
             </div>
         </section>
     
-        <section class="metricas" aria-label="Métricas del catálogo">
+        <section class="metricas" aria-label="Métricas del catálogo" v-revelar>
             <article class="metrica metrica--disponibles">
                 <header class="metrica__encabezado">
                     <p class="metrica__titulo">Productos disponibles</p>

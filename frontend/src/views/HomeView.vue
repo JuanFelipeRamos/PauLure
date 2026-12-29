@@ -130,25 +130,25 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
       <img class="hero__fondo" src="/img-bolsa-paulure.jpeg" alt="" fetchpriority="high" />
 
       <div class="hero__texto">
-        <h1 id="hero-titulo" class="hero-titulo-principal">
+        <h1 id="hero-titulo" class="hero-titulo-principal" v-revelar>
           Maquillaje que realza tu belleza,
           <br>
           con envíos a toda Colombia
         </h1>
 
-        <p class="hero__descripcion">
+        <p class="hero__descripcion" v-revelar>
           Labios, ojos, cejas, rostro y mejillas. Explora el catálogo y haz
           <br>
           tu pedido directo por WhatsApp
         </p>
 
         <div class="hero__acciones">
-          <BaseButton variant="primary" padding="0 24px" height="48px" :block="false" @click="verCatalogo">
+          <BaseButton variant="primary" padding="0 24px" height="48px" :block="false" @click="verCatalogo" v-revelar>
             Explorar Catálogo
             <font-awesome-icon icon="fa-solid fa-arrow-right" aria-hidden="true" />
           </BaseButton>
 
-          <BaseButton variant="tertiary" padding="0 24px" height="48px" :block="false" @click="contactarPorWhatsApp">
+          <BaseButton variant="tertiary" padding="0 24px" height="48px" :block="false" @click="contactarPorWhatsApp" v-revelar>
             <font-awesome-icon icon="fa-solid fa-message" aria-hidden="true" />
             Consultar por WhatsApp
           </BaseButton>
@@ -161,7 +161,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
       <h2 id="beneficios-titulo" class="sr-only">Por qué comprar en PauLure</h2>
 
       <ul class="beneficios__lista">
-        <li v-for="beneficio in beneficios" :key="beneficio.titulo" class="beneficio">
+        <li v-for="beneficio in beneficios" :key="beneficio.titulo" class="beneficio" v-revelar>
           <span class="beneficio__icono">
             <font-awesome-icon :icon="beneficio.icono" aria-hidden="true" />
           </span>
@@ -174,7 +174,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
     <!-- categorías -->
     <section class="categorias" aria-labelledby="categorias-titulo">
       <header class="categorias__encabezado">
-        <h2 id="categorias-titulo" class="categorias__titulo">Explora por Categoría</h2>
+        <h2 id="categorias-titulo" class="categorias__titulo" v-revelar>Explora por Categoría</h2>
 
         <div class="contai">
           <router-link to="/catalogo" class="categorias__enlace enlace-animado">
@@ -185,31 +185,36 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
       </header>
 
       <div class="categorias__lista">
-        <TargetaCategoria v-for="categoria in categorias" :key="categoria.id" :categoria="categoria" />
+        <TargetaCategoria v-for="categoria in categorias" :key="categoria.id" :categoria="categoria" v-revelar />
       </div>
     </section>
 
     <!-- productos más recientes -->
     <section class="nuevos" aria-labelledby="nuevos-titulo">
       <header class="nuevos__encabezado">
-        <h2 id="nuevos-titulo" class="nuevos__titulo">Lo más nuevo de PauLure</h2>
+        <h2 id="nuevos-titulo" class="nuevos__titulo" v-revelar>Lo más nuevo de PauLure</h2>
         <p class="nuevos__subtitulo">Nuestros productos más recientes</p>
       </header>
 
       <div class="nuevos__lista">
-        <TarjetaProducto v-for="producto in productosNuevos" :key="producto.id" :producto="producto" />
+        <TarjetaProducto
+          v-for="(producto, index) in productosNuevos"
+          :key="producto.id"
+          :producto="producto"
+          v-revelar="index * 80"
+        />
       </div>
     </section>
 
     <!-- pasos para comprar -->
     <section class="pasos" aria-labelledby="pasos-titulo">
       <header class="pasos__encabezado">
-        <h2 id="pasos-titulo" class="pasos__titulo">¿Cómo comprar en PauLure?</h2>
+        <h2 id="pasos-titulo" class="pasos__titulo" v-revelar>¿Cómo comprar en PauLure?</h2>
         <p class="pasos__subtitulo">Un proceso rápido y 100% personalizado para ti.</p>
       </header>
 
       <ul class="pasos__lista">
-        <li v-for="paso in pasos" :key="paso.numero" class="paso">
+        <li v-for="paso in pasos" :key="paso.numero" class="paso" v-revelar>
           <span class="paso__numero" aria-hidden="true">{{ paso.numero }}</span>
           <h3 class="paso__titulo">{{ paso.titulo }}</h3>
           <p class="paso__descripcion">{{ paso.descripcion }}</p>
@@ -225,7 +230,7 @@ const contactarPorWhatsAppParaTono = () => window.open(crearWhatsappUrl('Hola, q
     </section>
 
     <!-- cobertura y entregas -->
-    <section class="cobertura" aria-labelledby="cobertura-titulo">
+    <section class="cobertura" aria-labelledby="cobertura-titulo" v-revelar>
       <div class="cobertura__tarjeta">
         <div class="cobertura__info">
           <h2 id="cobertura-titulo" class="cobertura__titulo">
